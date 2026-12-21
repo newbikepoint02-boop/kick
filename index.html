@@ -560,6 +560,161 @@
       font-size: 0.95rem;
     }
 
+    /* Featured image slideshow */
+    .featured-banner {
+      max-width: 1200px;
+      margin: 0 auto 5rem;
+      padding: 0 2rem;
+    }
+
+    .banner-carousel {
+      position: relative;
+      overflow: hidden;
+      min-height: 320px;
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      background: #10162b;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+    }
+
+    .banner-slide {
+      display: none;
+      position: relative;
+      min-height: 320px;
+      align-items: center;
+      isolation: isolate;
+    }
+
+    .banner-slide.is-active { display: flex; }
+
+    .banner-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(7, 9, 20, 0.94) 0%, rgba(7, 9, 20, 0.72) 46%, rgba(7, 9, 20, 0.08) 100%);
+    }
+
+    .banner-slide img {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .banner-copy {
+      max-width: 600px;
+      padding: 3rem 4rem;
+    }
+
+    .banner-copy .eyebrow { color: #cbd5e1; }
+    .banner-copy h2 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; margin-bottom: 0.8rem; }
+    .banner-copy p { max-width: 460px; color: #d1d8e5; line-height: 1.6; margin-bottom: 1.4rem; }
+
+    .banner-controls {
+      position: absolute;
+      right: 1.5rem;
+      bottom: 1.4rem;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: rgba(7, 9, 20, 0.65);
+      backdrop-filter: blur(12px);
+    }
+
+    .banner-arrow, .banner-dot {
+      display: grid;
+      place-items: center;
+      border: 0;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .banner-arrow {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 1.2rem;
+    }
+
+    .banner-arrow:hover { background: rgba(255, 255, 255, 0.25); }
+
+    .banner-dots { display: flex; align-items: center; gap: 0.4rem; padding: 0 0.2rem; }
+
+    .banner-dot {
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transition: width 0.2s, background 0.2s;
+    }
+
+    .banner-dot[aria-current="true"] {
+      width: 22px;
+      border-radius: 999px;
+      background: var(--accent-cyan);
+    }
+
+    .banner-arrow:focus-visible, .banner-dot:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .featured-banner { padding: 0 1rem; margin-bottom: 3.5rem; }
+      .banner-carousel, .banner-slide { min-height: 360px; }
+      .banner-slide::after { background: linear-gradient(90deg, rgba(7, 9, 20, 0.9), rgba(7, 9, 20, 0.38)); }
+      .banner-copy { padding: 2rem 1.5rem 5rem; }
+      .banner-controls { right: 1rem; bottom: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .banner-dot { transition: none; }
+    }
+
+    /* Keep featured artwork fully visible instead of cropping faces. */
+    .banner-slide img {
+      left: auto;
+      right: 0;
+      width: 62%;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .banner-slide::after {
+      background: linear-gradient(90deg, rgba(7, 9, 20, 0.96) 0%, rgba(7, 9, 20, 0.84) 38%, rgba(7, 9, 20, 0.22) 72%, rgba(7, 9, 20, 0.08) 100%);
+    }
+
+    .banner-copy {
+      width: 58%;
+    }
+
+    @media (max-width: 600px) {
+      .banner-slide img {
+        left: 0;
+        right: 0;
+        width: 100%;
+        opacity: 0.58;
+      }
+
+      .banner-slide::after {
+        background: linear-gradient(90deg, rgba(7, 9, 20, 0.82), rgba(7, 9, 20, 0.28));
+      }
+
+      .banner-copy {
+        width: 100%;
+      }
+    }
+
     @media(max-width: 900px) {
       .hero { grid-template-columns: 1fr; }
       .app-grid { grid-template-columns: 1fr; }
@@ -604,6 +759,57 @@
         <div class="app-icon"><span>K</span></div>
         <div class="float-card card-top"><span>✦</span><span>Made for you</span></div>
         <div class="float-card card-bottom"><span class="card-pulse"></span><span>Genuine by Kyton</span></div>
+      </div>
+    </section>
+
+    <section class="featured-banner" aria-label="Featured banners">
+      <div class="banner-carousel" id="featuredCarousel" aria-roledescription="carousel" aria-label="Featured images">
+        <article class="banner-slide is-active" aria-roledescription="slide" aria-label="1 of 4">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHeEw5xQolfOkPk5qL7DsRRH37WMfJFMsPaMlUQfWA_A&amp;s" alt="Featured banner image 1">
+          <div class="banner-copy">
+            <div class="eyebrow"><span class="status-dot"></span> THE KYTON COLLECTION</div>
+            <h2>Discover something <span class="gradient-text">new.</span></h2>
+            <p>Your favorite places to create, connect, learn, and explore—together in one simple hub.</p>
+            <a class="button button-primary" href="#apps-modal" onclick="openModal('apps-modal'); return false;">Explore the apps <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="banner-slide" aria-roledescription="slide" aria-label="2 of 4">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTU-sM969ev14vmcWJO2Y5yoMJHFobfDQYus0uowDX3Gw&amp;s" alt="Featured banner image 2">
+          <div class="banner-copy">
+            <div class="eyebrow"><span class="status-dot"></span> YOUR DIGITAL DAY, SIMPLIFIED</div>
+            <h2>Everything you need, <span class="gradient-text">one click away.</span></h2>
+            <p>Browse a handpicked collection of useful web apps without the extra noise.</p>
+            <a class="button button-primary" href="#apps-modal" onclick="openModal('apps-modal'); return false;">Find your next favorite <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="banner-slide" aria-roledescription="slide" aria-label="3 of 4">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRx8mb6VCXzGwsCXXALiMVYLD6zTLhjItB2CA3sl3wROA&amp;s=10" alt="Featured banner image 3">
+          <div class="banner-copy">
+            <div class="eyebrow"><span class="status-dot"></span> MADE FOR WHAT'S NEXT</div>
+            <h2>Good apps. <span class="gradient-text">Bright ideas.</span></h2>
+            <p>Jump into the tools and services that help make every day a little more productive.</p>
+            <a class="button button-primary" href="#apps-modal" onclick="openModal('apps-modal'); return false;">Browse the collection <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="banner-slide" aria-roledescription="slide" aria-label="4 of 4">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTenrTdNz1XRMszLvux2cOJceltR0i2c5zb1YPiQ-ECIw&amp;s=10" alt="Featured banner image 4">
+          <div class="banner-copy">
+            <div class="eyebrow"><span class="status-dot"></span> FEATURED PICK</div>
+            <h2>Big-screen moments, <span class="gradient-text">front and center.</span></h2>
+            <p>Take a closer look at this featured image, displayed in the slideshow without cropping.</p>
+            <a class="button button-primary" href="#apps-modal" onclick="openModal('apps-modal'); return false;">Explore the apps <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <div class="banner-controls" aria-label="Slideshow controls">
+          <button class="banner-arrow" type="button" data-banner-prev aria-label="Previous banner">‹</button>
+          <div class="banner-dots" aria-label="Choose a banner">
+            <button class="banner-dot" type="button" aria-label="Show banner 1" aria-current="true"></button>
+            <button class="banner-dot" type="button" aria-label="Show banner 2" aria-current="false"></button>
+            <button class="banner-dot" type="button" aria-label="Show banner 3" aria-current="false"></button>
+            <button class="banner-dot" type="button" aria-label="Show banner 4" aria-current="false"></button>
+          </div>
+          <button class="banner-arrow" type="button" data-banner-next aria-label="Next banner">›</button>
+        </div>
       </div>
     </section>
 
@@ -1074,6 +1280,61 @@
         }
       });
     });
+
+    // Add-on featured banner slideshow
+    const bannerCarousel = document.getElementById('featuredCarousel');
+    if (bannerCarousel) {
+      const bannerSlides = Array.from(bannerCarousel.querySelectorAll('.banner-slide'));
+      const bannerDots = Array.from(bannerCarousel.querySelectorAll('.banner-dot'));
+      let activeBanner = 0;
+      let bannerTimer;
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function showBanner(index) {
+        activeBanner = (index + bannerSlides.length) % bannerSlides.length;
+        bannerSlides.forEach((slide, i) => {
+          const isActive = i === activeBanner;
+          slide.classList.toggle('is-active', isActive);
+          slide.setAttribute('aria-hidden', String(!isActive));
+        });
+        bannerDots.forEach((dot, i) => {
+          dot.setAttribute('aria-current', String(i === activeBanner));
+        });
+      }
+
+      function stopBannerTimer() {
+        window.clearInterval(bannerTimer);
+      }
+
+      function startBannerTimer() {
+        stopBannerTimer();
+        if (!reducedMotion && !document.hidden) {
+          bannerTimer = window.setInterval(() => showBanner(activeBanner + 1), 5500);
+        }
+      }
+
+      bannerCarousel.querySelector('[data-banner-prev]').addEventListener('click', () => {
+        showBanner(activeBanner - 1);
+        startBannerTimer();
+      });
+      bannerCarousel.querySelector('[data-banner-next]').addEventListener('click', () => {
+        showBanner(activeBanner + 1);
+        startBannerTimer();
+      });
+      bannerDots.forEach((dot, i) => dot.addEventListener('click', () => {
+        showBanner(i);
+        startBannerTimer();
+      }));
+      bannerCarousel.addEventListener('mouseenter', stopBannerTimer);
+      bannerCarousel.addEventListener('mouseleave', startBannerTimer);
+      bannerCarousel.addEventListener('focusin', stopBannerTimer);
+      bannerCarousel.addEventListener('focusout', (event) => {
+        if (!bannerCarousel.contains(event.relatedTarget)) startBannerTimer();
+      });
+      document.addEventListener('visibilitychange', startBannerTimer);
+      showBanner(0);
+      startBannerTimer();
+    }
 
     // Initial render
     renderApps();
