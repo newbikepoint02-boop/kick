@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070914">
+  <meta name="description" content="Discover a fresh collection of 210+ genuine apps from Kyton.">
+  <title>KYTON — Genuine Apps (210+ Apps)</title>
+  <style>
+    :root {
+      --bg-color: #070914;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --border-color: rgba(255, 255, 255, 0.09);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-purple: #c084fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Glows */
+    .ambient {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      filter: blur(130px);
+      z-index: -1;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+    .ambient-cyan { top: -100px; left: -100px; background: var(--accent-cyan); }
+    .ambient-purple { top: 200px; right: -100px; background: var(--accent-purple); }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      font-size: 1.25rem;
+    }
+
+    .brand-mark {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      color: #070914;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-weight: 900;
+    }
+
+    .brand-period { color: var(--accent-cyan); }
+
+    .navigation {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .navigation a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .navigation a:hover { color: var(--text-main); }
+
+    /* Buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #070914;
+    }
+
+    .button-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+
+    .button-glass {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .button-glass:hover { background: rgba(255, 255, 255, 0.11); }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1200px;
+      margin: 2.5rem auto 5rem;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      line-height: 1.1;
+      font-weight: 800;
+      margin-bottom: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8, #c084fc, #f43f5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-description {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .note-line {
+      width: 30px;
+      height: 1px;
+      background: var(--border-color);
+    }
+
+    /* Hero Art Box */
+    .hero-art {
+      position: relative;
+      height: 380px;
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.12) 0%, rgba(7, 9, 20, 0) 70%);
+      border-radius: 24px;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-icon {
+      width: 115px;
+      height: 115px;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.8rem;
+      font-weight: 900;
+      color: #ffffff;
+      box-shadow: 0 20px 50px rgba(56, 189, 248, 0.35);
+      position: relative;
+      z-index: 2;
+    }
+
+    .float-card {
+      position: absolute;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-color);
+      backdrop-filter: blur(10px);
+      padding: 0.65rem 1.1rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 3;
+    }
+
+    .card-top { top: 30px; right: 30px; }
+    .card-bottom { bottom: 30px; left: 30px; }
+    .card-pulse { width: 8px; height: 8px; background: var(--accent-purple); border-radius: 50%; box-shadow: 0 0 10px var(--accent-purple); }
+
+    /* Apps Section */
+    .apps-section {
+      max-width: 1200px;
+      margin: 0 auto 5rem;
+      padding: 0 2rem;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-heading h2 { font-size: 2.2rem; font-weight: 800; }
+    .section-heading p { color: var(--text-muted); font-size: 1rem; }
+
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .app-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: transform 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .app-symbol {
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .symbol-cyan { color: var(--accent-cyan); }
+    .symbol-blue { color: #60a5fa; }
+    .symbol-purple { color: var(--accent-purple); }
+
+    .app-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+
+    .app-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .app-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.5rem; }
+
+    .text-link {
+      margin-top: auto;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* About Band */
+    .about-band {
+      max-width: 1200px;
+      margin: 0 auto 5rem;
+      padding: 3rem 2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .about-icon {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+      min-width: 60px;
+    }
+
+    .about-band h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .about-band p { color: var(--text-muted); font-size: 1rem; line-height: 1.5; }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 2rem 4rem;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 1rem;
+    }
+
+    .site-footer p { color: var(--text-muted); font-size: 0.95rem; }
+    .footer-link { color: var(--accent-cyan); text-decoration: none; font-weight: 600; }
+    .copyright { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.5rem; }
+
+    /* Modals */
+    .kyton-modal {
+      background: #0d1124;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 1.8rem;
+      max-width: 1050px;
+      width: 95%;
+      margin: auto;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    .kyton-modal::backdrop {
+      background: rgba(4, 6, 15, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 1rem;
+    }
+
+    .modal-close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font-size: 1.4rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Search & Filter Controls inside Apps Modal */
+    .launcher-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .app-search-input {
+      width: 100%;
+      padding: 0.8rem 1.1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .app-search-input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--accent-cyan);
+      color: #070914;
+      border-color: var(--accent-cyan);
+    }
+
+    .apps-launcher-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 0.95rem;
+      max-height: 58vh;
+      overflow-y: auto;
+      padding-right: 0.4rem;
+    }
+
+    .launcher-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 1rem 0.8rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .launcher-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .real-icon-wrap {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .real-icon-wrap img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    .launcher-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+
+    .open-app-btn {
+      display: inline-block;
+      margin-top: auto;
+      padding: 0.4rem 1rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #070914;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      border-radius: 8px;
+      text-decoration: none;
+      width: 85%;
+    }
+
+    .open-app-btn:hover { opacity: 0.9; }
+
+    .terms-list {
+      line-height: 1.7;
+      color: #cbd5e1;
+      padding-left: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .owner-credit {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 1.15rem;
+      color: var(--accent-cyan);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .contact-form input, .contact-form textarea {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    @media(max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .app-grid { grid-template-columns: 1fr; }
+      .about-band { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      h1 { font-size: 2.6rem; }
+      .site-header { flex-wrap: wrap; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient ambient-cyan" aria-hidden="true"></div>
+  <div class="ambient ambient-purple" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Kyton home">
+      <span class="brand-mark">K</span><span>KYTON<span class="brand-period">.</span></span>
+    </a>
+    <nav class="navigation" aria-label="Main navigation">
+      <a href="#apps-modal" onclick="openModal('apps-modal'); return false;">Apps (210+)</a>
+      <a href="#about-modal" onclick="openModal('about-modal'); return false;">About</a>
+      <a href="#contact-modal" onclick="openModal('contact-modal'); return false;">Contact</a>
+    </nav>
+    <a class="button button-small button-glass" href="#apps-modal" onclick="openModal('apps-modal'); return false;">
+      Explore apps <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> THE KYTON APP COLLECTION (210+ APPS)</div>
+        <h1 id="hero-title">Apps made<br>for your <span class="gradient-text">everyday.</span></h1>
+        <p class="hero-description">Discover a collection of 210+ genuine apps with real official icons and one-click open access. Find your next favorite, all in one place.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#apps-modal" onclick="openModal('apps-modal'); return false;">Explore the apps <span aria-hidden="true">→</span></a>
+          <a class="button button-glass" href="#why-kyton-modal" onclick="openModal('why-kyton-modal'); return false;"><span class="play-icon" aria-hidden="true">✦</span> Why Kyton</a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span> GOOD APPS. NO EXTRA NOISE.</div>
+      </div>
+
+      <div class="hero-art" aria-label="Abstract glowing neon app icon illustration" role="img">
+        <div class="app-icon"><span>K</span></div>
+        <div class="float-card card-top"><span>✦</span><span>Made for you</span></div>
+        <div class="float-card card-bottom"><span class="card-pulse"></span><span>Genuine by Kyton</span></div>
+      </div>
+    </section>
+
+    <section class="apps-section" id="apps" aria-labelledby="apps-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="status-dot"></span> FIND YOUR NEXT FAVORITE</div>
+          <h2 id="apps-title">The app collection<span class="brand-period">.</span></h2>
+        </div>
+        <p>210+ real web apps with official colorful logos, brought together by Kyton.</p>
+      </div>
+      <div class="app-grid">
+        <article class="app-card">
+          <div class="app-symbol symbol-cyan">🌐</div>
+          <div class="app-meta"><span class="app-label">BROWSERS & AI</span><span>↗</span></div>
+          <h3>Search, Browsers & AI</h3>
+          <p>Google, Chrome, Edge, Bing, Yahoo, Firefox, ChatGPT, Gemini, Meta AI, and Perplexity.</p>
+          <a href="#apps-modal" class="text-link" onclick="openModal('apps-modal'); return false;">Open 210+ Apps →</a>
+        </article>
+        <article class="app-card">
+          <div class="app-symbol symbol-blue">🛒</div>
+          <div class="app-meta"><span class="app-label">SHOPPING & GROCERY</span><span>↗</span></div>
+          <h3>Life, a little simpler</h3>
+          <p>Flipkart, Amazon, Blinkit, Apna Mart, Zepto, Swiggy, Zomato, Myntra, and Meesho.</p>
+          <a href="#apps-modal" class="text-link" onclick="openModal('apps-modal'); return false;">Open 210+ Apps →</a>
+        </article>
+        <article class="app-card">
+          <div class="app-symbol symbol-purple">💻</div>
+          <div class="app-meta"><span class="app-label">SOCIAL & CODING</span><span>↗</span></div>
+          <h3>Connect & Build</h3>
+          <p>Facebook, Instagram, YouTube, Telegram, Snapchat, GitHub, and OneCompiler.</p>
+          <a href="#apps-modal" class="text-link" onclick="openModal('apps-modal'); return false;">Open 210+ Apps →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-band" id="about">
+      <div class="about-icon">K</div>
+      <div>
+        <div class="eyebrow">A LITTLE ABOUT US</div>
+        <h2>Genuine apps. A brighter digital day.</h2>
+      </div>
+      <p>Kyton brings over 210 essential daily apps together in a clean, fast, distraction-free hub.</p>
+    </section>
+
+    <footer class="site-footer" id="contact">
+      <a class="brand" href="#home"><span class="brand-mark">K</span><span>KYTON<span class="brand-period">.</span></span></a>
+      <p>Genuine apps for what's next.</p>
+      <a class="footer-link" href="mailto:newbikepoint02@gmail.com">✉ newbikepoint02@gmail.com ↗</a>
+      <span class="copyright">© 2026 Kyton • Owner: <strong>RISHAV KUMAR SAHU</strong></span>
+    </footer>
+  </main>
+
+  <!-- 210+ APPS MODAL WITH REAL COLORFUL OFFICIAL ICONS -->
+  <dialog class="kyton-modal" id="apps-modal" aria-labelledby="apps-modal-title">
+    <div class="modal-header">
+      <div>
+        <div class="eyebrow"><span class="status-dot"></span> <span id="app-count-label">210+ REAL APPS</span></div>
+        <h2 id="apps-modal-title">Online Apps Collection</h2>
+      </div>
+      <button class="modal-close-btn" type="button" onclick="closeModal('apps-modal')" aria-label="Close">×</button>
+    </div>
+
+    <div class="launcher-controls">
+      <input type="text" id="appSearchInput" class="app-search-input" placeholder="Search 210+ apps (e.g., Google, Chrome, Firefox, Flipkart, Blinkit, ChatGPT, GitHub...)" onkeyup="filterApps()">
+      <div class="category-tabs" id="categoryTabs">
+        <button class="cat-btn active" onclick="setCategory('All', this)">All (210+)</button>
+        <button class="cat-btn" onclick="setCategory('Browsers', this)">Browsers & Search</button>
+        <button class="cat-btn" onclick="setCategory('AI', this)">AI Tools</button>
+        <button class="cat-btn" onclick="setCategory('Shopping', this)">Shopping & Food</button>
+        <button class="cat-btn" onclick="setCategory('Social', this)">Social & Chat</button>
+        <button class="cat-btn" onclick="setCategory('Coding', this)">Coding & Dev</button>
+        <button class="cat-btn" onclick="setCategory('Entertainment', this)">Entertainment</button>
+        <button class="cat-btn" onclick="setCategory('Tools', this)">Productivity & Tools</button>
+        <button class="cat-btn" onclick="setCategory('Finance', this)">Finance & Travel</button>
+      </div>
+    </div>
+
+    <div class="apps-launcher-grid" id="appsLauncherGrid"></div>
+  </dialog>
+
+  <!-- ABOUT & TERMS MODAL -->
+  <dialog class="kyton-modal" id="about-modal" aria-labelledby="about-modal-title" style="max-width: 720px;">
+    <div class="modal-header">
+      <div>
+        <div class="eyebrow"><span class="status-dot"></span> ABOUT KYTON</div>
+        <h2 id="about-modal-title">Terms and Conditions</h2>
+      </div>
+      <button class="modal-close-btn" type="button" onclick="closeModal('about-modal')" aria-label="Close">×</button>
+    </div>
+    <ul class="terms-list">
+      <li><strong>All-in-One App Hub:</strong> Kyton provides instant one-click access to 210+ official web applications with genuine brand icons.</li>
+      <li><strong>Official Redirects:</strong> Clicking "Open" launches the respective official website safely in a new browser tab.</li>
+      <li><strong>User Privacy:</strong> Kyton does not collect, store, or track your personal passwords or account credentials from any listed service.</li>
+      <li><strong>Responsible Usage:</strong> Users agree to follow the individual terms of service and community guidelines of each external platform.</li>
+    </ul>
+    <div class="owner-credit">
+      Owner Name: <strong>RISHAV KUMAR SAHU</strong>
+    </div>
+  </dialog>
+
+  <!-- CONTACT MODAL -->
+  <dialog class="kyton-modal" id="contact-modal" aria-labelledby="contact-modal-title" style="max-width: 650px;">
+    <div class="modal-header">
+      <div>
+        <div class="eyebrow"><span class="status-dot"></span> GET IN TOUCH</div>
+        <h2 id="contact-modal-title">Contact Kyton</h2>
+      </div>
+      <button class="modal-close-btn" type="button" onclick="closeModal('contact-modal')" aria-label="Close">×</button>
+    </div>
+    <p>Have a question, app request, or feedback? Contact directly via Gmail:</p>
+    <p style="margin: 1rem 0;">
+      <a class="button button-glass" href="mailto:newbikepoint02@gmail.com">✉ newbikepoint02@gmail.com</a>
+    </p>
+    <form class="contact-form" action="mailto:newbikepoint02@gmail.com" method="post" enctype="text/plain">
+      <input type="text" name="Name" placeholder="Your Name" required>
+      <input type="email" name="Email" placeholder="Your Email Address" required>
+      <textarea name="Message" rows="4" placeholder="Write your message here..." required></textarea>
+      <button class="button button-primary" type="submit">Send Message</button>
+    </form>
+  </dialog>
+
+  <!-- WHY KYTON MODAL -->
+  <dialog class="kyton-modal" id="why-kyton-modal" aria-labelledby="why-modal-title" style="max-width: 720px;">
+    <div class="modal-header">
+      <div>
+        <div class="eyebrow"><span class="status-dot"></span> POSITIVE DIGITAL EXPERIENCE</div>
+        <h2 id="why-modal-title">Why Kyton?</h2>
+      </div>
+      <button class="modal-close-btn" type="button" onclick="closeModal('why-kyton-modal')" aria-label="Close">×</button>
+    </div>
+    <ul class="terms-list">
+      <li><strong>210+ Apps in One Place:</strong> Access browsers, AI assistants, shopping stores, social platforms, and coding compilers from one unified dashboard.</li>
+      <li><strong>Zero Extra Noise:</strong> Designed with a sleek, calm, distraction-free interface so you can focus on what matters most.</li>
+      <li><strong>Save Storage & Battery:</strong> Launch official web apps directly without installing hundreds of heavy applications on your device.</li>
+      <li><strong>Fast Smart Search:</strong> Instantly filter or search any app by name or category in less than a second.</li>
+    </ul>
+  </dialog>
+
+  <script>
+    // 215+ Real Apps with Official Domains (to load authentic high-res colorful logos)
+    const appsData = [
+      // Requested Priority Apps & Browsers
+      { name: "Google", url: "https://www.google.com", domain: "google.com", cat: "Browsers" },
+      { name: "Google Chrome", url: "https://www.google.com/chrome/", domain: "google.com/chrome", iconUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e1/Google_Chrome_icon_%28February_2022%29.svg", cat: "Browsers" },
+      { name: "Microsoft Edge", url: "https://www.microsoft.com/edge", domain: "microsoft.com", iconUrl: "https://upload.wikimedia.org/wikipedia/commons/9/98/Microsoft_Edge_logo_%282019%29.svg", cat: "Browsers" },
+      { name: "Bing", url: "https://www.bing.com", domain: "bing.com", cat: "Browsers" },
+      { name: "Yahoo", url: "https://www.yahoo.com", domain: "yahoo.com", cat: "Browsers" },
+      { name: "Mozilla Firefox", url: "https://www.mozilla.org/firefox/", domain: "mozilla.org", iconUrl: "https://upload.wikimedia.org/wikipedia/commons/a/a0/Firefox_logo%2C_2019.svg", cat: "Browsers" },
+      { name: "Brave Browser", url: "https://brave.com", domain: "brave.com", cat: "Browsers" },
+      { name: "Opera", url: "https://www.opera.com", domain: "opera.com", cat: "Browsers" },
+      { name: "DuckDuckGo", url: "https://duckduckgo.com", domain: "duckduckgo.com", cat: "Browsers" },
+      { name: "Vivaldi", url: "https://vivaldi.com", domain: "vivaldi.com", cat: "Browsers" },
+      { name: "Tor Browser", url: "https://www.torproject.org", domain: "torproject.org", cat: "Browsers" },
+      { name: "Yandex", url: "https://yandex.com", domain: "yandex.com", cat: "Browsers" },
+      { name: "Baidu", url: "https://www.baidu.com", domain: "baidu.com", cat: "Browsers" },
+      { name: "Ecosia", url: "https://www.ecosia.org", domain: "ecosia.org", cat: "Browsers" },
+      { name: "Startpage", url: "https://www.startpage.com", domain: "startpage.com", cat: "Browsers" },
+
+      // Requested Social, Shopping, AI, Coding Apps
+      { name: "Facebook", url: "https://www.facebook.com", domain: "facebook.com", cat: "Social" },
+      { name: "Instagram", url: "https://www.instagram.com", domain: "instagram.com", cat: "Social" },
+      { name: "YouTube", url: "https://www.youtube.com", domain: "youtube.com", cat: "Entertainment" },
+      { name: "Flipkart", url: "https://www.flipkart.com", domain: "flipkart.com", cat: "Shopping" },
+      { name: "Blinkit", url: "https://blinkit.com", domain: "blinkit.com", cat: "Shopping" },
+      { name: "Amazon", url: "https://www.amazon.in", domain: "amazon.in", cat: "Shopping" },
+      { name: "Apna Mart", url: "https://apnamart.in", domain: "apnamart.in", cat: "Shopping" },
+      { name: "ChatGPT", url: "https://chatgpt.com", domain: "chatgpt.com", cat: "AI" },
+      { name: "Gemini", url: "https://gemini.google.com", domain: "gemini.google.com", cat: "AI" },
+      { name: "Meta AI", url: "https://www.meta.ai", domain: "meta.ai", cat: "AI" },
+      { name: "Telegram", url: "https://web.telegram.org", domain: "telegram.org", cat: "Social" },
+      { name: "Snapchat", url: "https://web.snapchat.com", domain: "snapchat.com", cat: "Social" },
+      { name: "GitHub", url: "https://github.com", domain: "github.com", cat: "Coding" },
+      { name: "OneCompiler", url: "https://onecompiler.com", domain: "onecompiler.com", cat: "Coding" },
+
+      // More AI Tools (25+)
+      { name: "Claude AI", url: "https://claude.ai", domain: "claude.ai", cat: "AI" },
+      { name: "Perplexity AI", url: "https://www.perplexity.ai", domain: "perplexity.ai", cat: "AI" },
+      { name: "Microsoft Copilot", url: "https://copilot.microsoft.com", domain: "copilot.microsoft.com", cat: "AI" },
+      { name: "DeepSeek", url: "https://chat.deepseek.com", domain: "deepseek.com", cat: "AI" },
+      { name: "Grok AI", url: "https://grok.com", domain: "x.ai", cat: "AI" },
+      { name: "Midjourney", url: "https://www.midjourney.com", domain: "midjourney.com", cat: "AI" },
+      { name: "Hugging Face", url: "https://huggingface.co", domain: "huggingface.co", cat: "AI" },
+      { name: "Character.AI", url: "https://character.ai", domain: "character.ai", cat: "AI" },
+      { name: "Poe AI", url: "https://poe.com", domain: "poe.com", cat: "AI" },
+      { name: "Runway ML", url: "https://runwayml.com", domain: "runwayml.com", cat: "AI" },
+      { name: "ElevenLabs", url: "https://elevenlabs.io", domain: "elevenlabs.io", cat: "AI" },
+      { name: "Suno AI", url: "https://suno.com", domain: "suno.com", cat: "AI" },
+      { name: "Leonardo AI", url: "https://leonardo.ai", domain: "leonardo.ai", cat: "AI" },
+      { name: "QuillBot", url: "https://quillbot.com", domain: "quillbot.com", cat: "AI" },
+      { name: "Grammarly", url: "https://www.grammarly.com", domain: "grammarly.com", cat: "AI" },
+      { name: "Jasper AI", url: "https://www.jasper.ai", domain: "jasper.ai", cat: "AI" },
+      { name: "Copy.ai", url: "https://www.copy.ai", domain: "copy.ai", cat: "AI" },
+      { name: "Synthesia", url: "https://www.synthesia.io", domain: "synthesia.io", cat: "AI" },
+      { name: "Gamma AI", url: "https://gamma.app", domain: "gamma.app", cat: "AI" },
+      { name: "Bolt.new", url: "https://bolt.new", domain: "bolt.new", cat: "AI" },
+      { name: "Lovable", url: "https://lovable.dev", domain: "lovable.dev", cat: "AI" },
+      { name: "v0 by Vercel", url: "https://v0.dev", domain: "v0.dev", cat: "AI" },
+      { name: "Mistral AI", url: "https://chat.mistral.ai", domain: "mistral.ai", cat: "AI" },
+      { name: "Blackbox AI", url: "https://www.blackbox.ai", domain: "blackbox.ai", cat: "AI" },
+      { name: "Phind", url: "https://www.phind.com", domain: "phind.com", cat: "AI" },
+
+      // Social & Communication (25+)
+      { name: "WhatsApp Web", url: "https://web.whatsapp.com", domain: "whatsapp.com", cat: "Social" },
+      { name: "X (Twitter)", url: "https://x.com", domain: "x.com", cat: "Social" },
+      { name: "LinkedIn", url: "https://www.linkedin.com", domain: "linkedin.com", cat: "Social" },
+      { name: "Reddit", url: "https://www.reddit.com", domain: "reddit.com", cat: "Social" },
+      { name: "Discord", url: "https://discord.com/app", domain: "discord.com", cat: "Social" },
+      { name: "Pinterest", url: "https://www.pinterest.com", domain: "pinterest.com", cat: "Social" },
+      { name: "Threads", url: "https://www.threads.net", domain: "threads.net", cat: "Social" },
+      { name: "Quora", url: "https://www.quora.com", domain: "quora.com", cat: "Social" },
+      { name: "Tumblr", url: "https://www.tumblr.com", domain: "tumblr.com", cat: "Social" },
+      { name: "Skype", url: "https://web.skype.com", domain: "skype.com", cat: "Social" },
+      { name: "Zoom", url: "https://zoom.us", domain: "zoom.us", cat: "Social" },
+      { name: "Google Meet", url: "https://meet.google.com", domain: "meet.google.com", cat: "Social" },
+      { name: "Microsoft Teams", url: "https://teams.microsoft.com", domain: "teams.microsoft.com", cat: "Social" },
+      { name: "Slack", url: "https://slack.com", domain: "slack.com", cat: "Social" },
+      { name: "Signal", url: "https://signal.org", domain: "signal.org", cat: "Social" },
+      { name: "Viber", url: "https://www.viber.com", domain: "viber.com", cat: "Social" },
+      { name: "Line", url: "https://line.me", domain: "line.me", cat: "Social" },
+      { name: "WeChat", url: "https://www.wechat.com", domain: "wechat.com", cat: "Social" },
+      { name: "ShareChat", url: "https://sharechat.com", domain: "sharechat.com", cat: "Social" },
+      { name: "Moj", url: "https://mojapp.in", domain: "mojapp.in", cat: "Social" },
+      { name: "Josh", url: "https://myjosh.in", domain: "myjosh.in", cat: "Social" },
+      { name: "Bluesky", url: "https://bsky.app", domain: "bsky.app", cat: "Social" },
+      { name: "Mastodon", url: "https://joinmastodon.org", domain: "joinmastodon.org", cat: "Social" },
+      { name: "Medium", url: "https://medium.com", domain: "medium.com", cat: "Social" },
+      { name: "Substack", url: "https://substack.com", domain: "substack.com", cat: "Social" },
+      { name: "BYJU'S", url: "https://byjus.com", domain: "byjus.com", cat: "Education" },
+{ name: "Max AI", url: "https://www.maxai.me", domain: "maxai.me", cat: "AI" },
+{ name: "Mexi AI", url: "https://www.mexiai.io", domain: "poe.com", cat: "AI" },
+{ name: "StudyParth", url: "https://studyparth.com", domain: "studyparth.com", cat: "Education" },
+{ name: "Study Path", url: "https://www.thestudypath.com", domain: "thestudypath.com", cat: "Education" },
+
+{ name: "Physics Wallah", url: "https://www.pw.live", domain: "pw.live", cat: "Education" },
+{ name: "Vedantu", url: "https://www.vedantu.com", domain: "vedantu.com", cat: "Education" },
+{ name: "Doubtnut", url: "https://www.doubtnut.com", domain: "doubtnut.com", cat: "Education" },
+{ name: "Toppr", url: "https://www.toppr.com", domain: "toppr.com", cat: "Education" },
+
+      // Shopping, Grocery & Food (30+)
+      { name: "Myntra", url: "https://www.myntra.com", domain: "myntra.com", cat: "Shopping" },
+      { name: "Meesho", url: "https://www.meesho.com", domain: "meesho.com", cat: "Shopping" },
+      { name: "Ajio", url: "https://www.ajio.com", domain: "ajio.com", cat: "Shopping" },
+      { name: "Nykaa", url: "https://www.nykaa.com", domain: "nykaa.com", cat: "Shopping" },
+      { name: "Zepto", url: "https://www.zeptonow.com", domain: "zeptonow.com", cat: "Shopping" },
+      { name: "Swiggy", url: "https://www.swiggy.com", domain: "swiggy.com", cat: "Shopping" },
+      { name: "Zomato", url: "https://www.zomato.com", domain: "zomato.com", cat: "Shopping" },
+      { name: "BigBasket", url: "https://www.bigbasket.com", domain: "bigbasket.com", cat: "Shopping" },
+      { name: "JioMart", url: "https://www.jiomart.com", domain: "jiomart.com", cat: "Shopping" },
+      { name: "Snapdeal", url: "https://www.snapdeal.com", domain: "snapdeal.com", cat: "Shopping" },
+      { name: "Tata CLiQ", url: "https://www.tatacliq.com", domain: "tatacliq.com", cat: "Shopping" },
+      { name: "Croma", url: "https://www.croma.com", domain: "croma.com", cat: "Shopping" },
+      { name: "Reliance Digital", url: "https://www.reliancedigital.in", domain: "reliancedigital.in", cat: "Shopping" },
+      { name: "Vijay Sales", url: "https://www.vijaysales.com", domain: "vijaysales.com", cat: "Shopping" },
+      { name: "FirstCry", url: "https://www.firstcry.com", domain: "firstcry.com", cat: "Shopping" },
+      { name: "Lenskart", url: "https://www.lenskart.com", domain: "lenskart.com", cat: "Shopping" },
+      { name: "Boat Lifestyle", url: "https://www.boat-lifestyle.com", domain: "boat-lifestyle.com", cat: "Shopping" },
+      { name: "Purplle", url: "https://www.purplle.com", domain: "purplle.com", cat: "Shopping" },
+      { name: "Mamaearth", url: "https://mamaearth.in", domain: "mamaearth.in", cat: "Shopping" },
+      { name: "Domino's", url: "https://www.dominos.co.in", domain: "dominos.co.in", cat: "Shopping" },
+      { name: "Pizza Hut", url: "https://www.pizzahut.co.in", domain: "pizzahut.co.in", cat: "Shopping" },
+      { name: "KFC India", url: "https://online.kfc.co.in", domain: "kfc.co.in", cat: "Shopping" },
+      { name: "McDonald's", url: "https://www.mcdelivery.co.in", domain: "mcdelivery.co.in", cat: "Shopping" },
+      { name: "Burger King", url: "https://www.burgerking.in", domain: "burgerking.in", cat: "Shopping" },
+      { name: "EatSure", url: "https://www.eatsure.com", domain: "eatsure.com", cat: "Shopping" },
+      { name: "OLX India", url: "https://www.olx.in", domain: "olx.in", cat: "Shopping" },
+      { name: "IndiaMART", url: "https://www.indiamart.com", domain: "indiamart.com", cat: "Shopping" },
+      { name: "eBay", url: "https://www.ebay.com", domain: "ebay.com", cat: "Shopping" },
+      { name: "AliExpress", url: "https://www.aliexpress.com", domain: "aliexpress.com", cat: "Shopping" },
+      { name: "Decathlon", url: "https://www.decathlon.in", domain: "decathlon.in", cat: "Shopping" },
+      { name: "PharmEasy", url: "https://pharmeasy.in", domain: "pharmeasy.in", cat: "Shopping" },
+      { name: "Tata 1mg", url: "https://www.1mg.com", domain: "1mg.com", cat: "Shopping" },
+      { name: "Netmeds", url: "https://www.netmeds.com", domain: "netmeds.com", cat: "Shopping" },
+      { name: "Apollo 247", url: "https://www.apollo247.com", domain: "apollo247.com", cat: "Shopping" },
+
+      // Coding, Compilers & Dev Tools (30+)
+      { name: "Programiz", url: "https://www.programiz.com", domain: "programiz.com", cat: "Coding" },
+      { name: "Replit", url: "https://replit.com", domain: "replit.com", cat: "Coding" },
+      { name: "CodePen", url: "https://codepen.io", domain: "codepen.io", cat: "Coding" },
+      { name: "CodeSandbox", url: "https://codesandbox.io", domain: "codesandbox.io", cat: "Coding" },
+      { name: "StackBlitz", url: "https://stackblitz.com", domain: "stackblitz.com", cat: "Coding" },
+      { name: "JDoodle", url: "https://www.jdoodle.com", domain: "jdoodle.com", cat: "Coding" },
+      { name: "OnlineGDB", url: "https://www.onlinegdb.com", domain: "onlinegdb.com", cat: "Coding" },
+      { name: "GeeksforGeeks", url: "https://www.geeksforgeeks.org", domain: "geeksforgeeks.org", cat: "Coding" },
+      { name: "LeetCode", url: "https://leetcode.com", domain: "leetcode.com", cat: "Coding" },
+      { name: "HackerRank", url: "https://www.hackerrank.com", domain: "hackerrank.com", cat: "Coding" },
+      { name: "CodeChef", url: "https://www.codechef.com", domain: "codechef.com", cat: "Coding" },
+      { name: "Codeforces", url: "https://codeforces.com", domain: "codeforces.com", cat: "Coding" },
+      { name: "W3Schools", url: "https://www.w3schools.com", domain: "w3schools.com", cat: "Coding" },
+      { name: "MDN Web Docs", url: "https://developer.mozilla.org", domain: "developer.mozilla.org", cat: "Coding" },
+      { name: "Stack Overflow", url: "https://stackoverflow.com", domain: "stackoverflow.com", cat: "Coding" },
+      { name: "GitLab", url: "https://gitlab.com", domain: "gitlab.com", cat: "Coding" },
+      { name: "Bitbucket", url: "https://bitbucket.org", domain: "bitbucket.org", cat: "Coding" },
+      { name: "Vercel", url: "https://vercel.com", domain: "vercel.com", cat: "Coding" },
+      { name: "Netlify", url: "https://www.netlify.com", domain: "netlify.com", cat: "Coding" },
+      { name: "Firebase", url: "https://firebase.google.com", domain: "firebase.google.com", cat: "Coding" },
+      { name: "Supabase", url: "https://supabase.com", domain: "supabase.com", cat: "Coding" },
+      { name: "Docker Hub", url: "https://hub.docker.com", domain: "docker.com", cat: "Coding" },
+      { name: "npm", url: "https://www.npmjs.com", domain: "npmjs.com", cat: "Coding" },
+      { name: "PyPI", url: "https://pypi.org", domain: "pypi.org", cat: "Coding" },
+      { name: "Figma", url: "https://www.figma.com", domain: "figma.com", cat: "Coding" },
+      { name: "VS Code Web", url: "https://vscode.dev", domain: "vscode.dev", cat: "Coding" },
+      { name: "Google Colab", url: "https://colab.research.google.com", domain: "colab.research.google.com", cat: "Coding" },
+      { name: "Kaggle", url: "https://www.kaggle.com", domain: "kaggle.com", cat: "Coding" },
+      { name: "freeCodeCamp", url: "https://www.freecodecamp.org", domain: "freecodecamp.org", cat: "Coding" },
+      { name: "Codecademy", url: "https://www.codecademy.com", domain: "codecademy.com", cat: "Coding" },
+
+      // Entertainment, Music & OTT (25+)
+      { name: "Spotify", url: "https://open.spotify.com", domain: "spotify.com", cat: "Entertainment" },
+      { name: "Netflix", url: "https://www.netflix.com", domain: "netflix.com", cat: "Entertainment" },
+      { name: "Prime Video", url: "https://www.primevideo.com", domain: "primevideo.com", cat: "Entertainment" },
+      { name: "JioHotstar", url: "https://www.hotstar.com", domain: "hotstar.com", cat: "Entertainment" },
+      { name: "JioCinema", url: "https://www.jiocinema.com", domain: "jiocinema.com", cat: "Entertainment" },
+      { name: "SonyLIV", url: "https://www.sonyliv.com", domain: "sonyliv.com", cat: "Entertainment" },
+      { name: "ZEE5", url: "https://www.zee5.com", domain: "zee5.com", cat: "Entertainment" },
+      { name: "MX Player", url: "https://www.mxplayer.in", domain: "mxplayer.in", cat: "Entertainment" },
+      { name: "YouTube Music", url: "https://music.youtube.com", domain: "music.youtube.com", cat: "Entertainment" },
+      { name: "JioSaavn", url: "https://www.jiosaavn.com", domain: "jiosaavn.com", cat: "Entertainment" },
+      { name: "Gaana", url: "https://gaana.com", domain: "gaana.com", cat: "Entertainment" },
+      { name: "Wynk Music", url: "https://wynk.in", domain: "wynk.in", cat: "Entertainment" },
+      { name: "Apple Music", url: "https://music.apple.com", domain: "music.apple.com", cat: "Entertainment" },
+      { name: "SoundCloud", url: "https://soundcloud.com", domain: "soundcloud.com", cat: "Entertainment" },
+      { name: "Twitch", url: "https://www.twitch.tv", domain: "twitch.tv", cat: "Entertainment" },
+      { name: "Crunchyroll", url: "https://www.crunchyroll.com", domain: "crunchyroll.com", cat: "Entertainment" },
+      { name: "BookMyShow", url: "https://in.bookmyshow.com", domain: "bookmyshow.com", cat: "Entertainment" },
+      { name: "IMDb", url: "https://www.imdb.com", domain: "imdb.com", cat: "Entertainment" },
+      { name: "Cricbuzz", url: "https://www.cricbuzz.com", domain: "cricbuzz.com", cat: "Entertainment" },
+      { name: "ESPNcricinfo", url: "https://www.espncricinfo.com", domain: "espncricinfo.com", cat: "Entertainment" },
+      { name: "Vimeo", url: "https://vimeo.com", domain: "vimeo.com", cat: "Entertainment" },
+      { name: "Dailymotion", url: "https://www.dailymotion.com", domain: "dailymotion.com", cat: "Entertainment" },
+      { name: "Poki Games", url: "https://poki.com", domain: "poki.com", cat: "Entertainment" },
+      { name: "CrazyGames", url: "https://www.crazygames.com", domain: "crazygames.com", cat: "Entertainment" },
+      { name: "Chess.com", url: "https://www.chess.com", domain: "chess.com", cat: "Entertainment" },
+
+      // Productivity, Google Suite & Tools (35+)
+      { name: "Gmail", url: "https://mail.google.com", domain: "mail.google.com", cat: "Tools" },
+      { name: "Google Drive", url: "https://drive.google.com", domain: "drive.google.com", cat: "Tools" },
+      { name: "Google Maps", url: "https://maps.google.com", domain: "maps.google.com", cat: "Tools" },
+      { name: "Google Photos", url: "https://photos.google.com", domain: "photos.google.com", cat: "Tools" },
+      { name: "Google Docs", url: "https://docs.google.com", domain: "docs.google.com", cat: "Tools" },
+      { name: "Google Sheets", url: "https://sheets.google.com", domain: "sheets.google.com", cat: "Tools" },
+      { name: "Google Slides", url: "https://slides.google.com", domain: "slides.google.com", cat: "Tools" },
+      { name: "Google Translate", url: "https://translate.google.com", domain: "translate.google.com", cat: "Tools" },
+      { name: "Google Calendar", url: "https://calendar.google.com", domain: "calendar.google.com", cat: "Tools" },
+      { name: "Google Keep", url: "https://keep.google.com", domain: "google.com", logo: "https://www.gstatic.com/images/branding/product/2x/keep_2020q4_48dp.png", cat: "Productivity" },
+{ name: "Duolingo ABC", url: "https://abc.duolingo.com", domain: "duolingo.com", logo: "https://brandfetch.com/duolingo.com?view=library&library=default&collection=fonts", cat: "Education" },
+{ name: "Google Play", url: "https://play.google.com", domain: "play.google.com", logo: "https://www.gstatic.com/android/market_images/web/favicon_v3.ico", cat: "Entertainment" },
+{ name: "App Store", url: "https://www.apple.com/app-store/", domain: "apple.com", logo: "https://www.apple.com/ac/structured-data/images/knowledge_graph/apple_logo.png", cat: "Entertainment" },
+{ name: "Shopsy", url: "https://www.shopsy.in", domain: "shopsy.in", logo: "https://www.shopsy.in/favicon.ico", cat: "Shopping" },
+{ name: "Read Along by Google", url: "https://readalong.google.com", domain: "readalong.google.com", logo: "https://readalong.google.com/favicon.ico", cat: "Education" },
+      { name: "Canva", url: "https://www.canva.com", domain: "canva.com", cat: "Tools" },
+      { name: "Notion", url: "https://www.notion.so", domain: "notion.so", cat: "Tools" },
+      { name: "Trello", url: "https://trello.com", domain: "trello.com", cat: "Tools" },
+      { name: "Asana", url: "https://asana.com", domain: "asana.com", cat: "Tools" },
+      { name: "Outlook", url: "https://outlook.live.com", domain: "outlook.live.com", cat: "Tools" },
+      { name: "Microsoft 365", url: "https://www.office.com", domain: "office.com", cat: "Tools" },
+      { name: "OneDrive", url: "https://onedrive.live.com", domain: "onedrive.live.com", cat: "Tools" },
+      { name: "Dropbox", url: "https://www.dropbox.com", domain: "dropbox.com", cat: "Tools" },
+      { name: "Mega Cloud", url: "https://mega.nz", domain: "mega.nz", cat: "Tools" },
+      { name: "WeTransfer", url: "https://wetransfer.com", domain: "wetransfer.com", cat: "Tools" },
+      { name: "iLovePDF", url: "https://www.ilovepdf.com", domain: "ilovepdf.com", cat: "Tools" },
+      { name: "Smallpdf", url: "https://smallpdf.com", domain: "smallpdf.com", cat: "Tools" },
+      { name: "Remove.bg", url: "https://www.remove.bg", domain: "remove.bg", cat: "Tools" },
+      { name: "Photopea", url: "https://www.photopea.com", domain: "photopea.com", cat: "Tools" },
+      { name: "Pixlr", url: "https://pixlr.com", domain: "pixlr.com", cat: "Tools" },
+      { name: "CapCut Web", url: "https://www.capcut.com", domain: "capcut.com", cat: "Tools" },
+      { name: "Speedtest", url: "https://www.speedtest.net", domain: "speedtest.net", cat: "Tools" },
+      { name: "Fast.com", url: "https://fast.com", domain: "fast.com", cat: "Tools" },
+      { name: "Wikipedia", url: "https://www.wikipedia.org", domain: "wikipedia.org", cat: "Tools" },
+      { name: "DigiLocker", url: "https://www.digilocker.gov.in", domain: "digilocker.gov.in", cat: "Tools" },
+      { name: "UMANG", url: "https://web.umang.gov.in", domain: "umang.gov.in", cat: "Tools" },
+      { name: "UIDAI Aadhaar", url: "https://myaadhaar.uidai.gov.in", domain: "uidai.gov.in", cat: "Tools" },
+      { name: "Parivahan", url: "https://parivahan.gov.in", domain: "parivahan.gov.in", cat: "Tools" },
+      { name: "Truecaller", url: "https://www.truecaller.com", domain: "truecaller.com", cat: "Tools" },
+      { name: "Bitwarden", url: "https://vault.bitwarden.com", domain: "bitwarden.com", cat: "Tools" },
+
+      // Finance, Payments, Education & Travel (30+)
+      { name: "Paytm", url: "https://paytm.com", domain: "paytm.com", cat: "Finance" },
+      { name: "PhonePe", url: "https://www.phonepe.com", domain: "phonepe.com", cat: "Finance" },
+      { name: "Google Pay", url: "https://pay.google.com", domain: "pay.google.com", cat: "Finance" },
+      { name: "CRED", url: "https://cred.club", domain: "cred.club", cat: "Finance" },
+      { name: "Zerodha Kite", url: "https://kite.zerodha.com", domain: "zerodha.com", cat: "Finance" },
+      { name: "Groww", url: "https://groww.in", domain: "groww.in", cat: "Finance" },
+      { name: "Upstox", url: "https://upstox.com", domain: "upstox.com", cat: "Finance" },
+      { name: "Angel One", url: "https://www.angelone.in", domain: "angelone.in", cat: "Finance" },
+      { name: "Moneycontrol", url: "https://www.moneycontrol.com", domain: "moneycontrol.com", cat: "Finance" },
+      { name: "TradingView", url: "https://www.tradingview.com", domain: "tradingview.com", cat: "Finance" },
+      { name: "SBI Online", url: "https://www.onlinesbi.sbi", domain: "onlinesbi.sbi", cat: "Finance" },
+      { name: "HDFC Bank", url: "https://www.hdfcbank.com", domain: "hdfcbank.com", cat: "Finance" },
+      { name: "ICICI Bank", url: "https://www.icicibank.com", domain: "icicibank.com", cat: "Finance" },
+      { name: "PayPal", url: "https://www.paypal.com", domain: "paypal.com", cat: "Finance" },
+      { name: "IRCTC", url: "https://www.irctc.co.in", domain: "irctc.co.in", cat: "Finance" },
+      { name: "MakeMyTrip", url: "https://www.makemytrip.com", domain: "makemytrip.com", cat: "Finance" },
+      { name: "Goibibo", url: "https://www.goibibo.com", domain: "goibibo.com", cat: "Finance" },
+      { name: "EaseMyTrip", url: "https://www.easemytrip.com", domain: "easemytrip.com", cat: "Finance" },
+      { name: "Cleartrip", url: "https://www.cleartrip.com", domain: "cleartrip.com", cat: "Finance" },
+      { name: "ixigo", url: "https://www.ixigo.com", domain: "ixigo.com", cat: "Finance" },
+      { name: "redBus", url: "https://www.redbus.in", domain: "redbus.in", cat: "Finance" },
+      { name: "OYO Rooms", url: "https://www.oyorooms.com", domain: "oyorooms.com", cat: "Finance" },
+      { name: "Airbnb", url: "https://www.airbnb.co.in", domain: "airbnb.co.in", cat: "Finance" },
+      { name: "Booking.com", url: "https://www.booking.com", domain: "booking.com", cat: "Finance" },
+      { name: "Uber", url: "https://m.uber.com", domain: "uber.com", cat: "Finance" },
+      { name: "Ola Cabs", url: "https://www.olacabs.com", domain: "olacabs.com", cat: "Finance" },
+      { name: "Rapido", url: "https://www.rapido.bike", domain: "rapido.bike", cat: "Finance" },
+      { name: "Physics Wallah", url: "https://www.pw.live", domain: "pw.live", cat: "Tools" },
+      { name: "Unacademy", url: "https://unacademy.com", domain: "unacademy.com", cat: "Tools" },
+      { name: "Coursera", url: "https://www.coursera.org", domain: "coursera.org", cat: "Tools" },
+      { name: "Udemy", url: "https://www.udemy.com", domain: "udemy.com", cat: "Tools" },
+      { name: "Khan Academy", url: "https://www.khanacademy.org", domain: "khanacademy.org", cat: "Tools" },
+      { name: "Duolingo", url: "https://www.duolingo.com", domain: "duolingo.com", cat: "Tools" },
+      { name: "Naukri.com", url: "https://www.naukri.com", domain: "naukri.com", cat: "Tools" },
+      { name: "Internshala", url: "https://internshala.com", domain: "internshala.com", cat: "Tools" },
+      { name: "Indeed", url: "https://in.indeed.com", domain: "indeed.com", cat: "Tools" }
+    ];
+
+    let currentCategory = 'All';
+
+    function renderApps() {
+      const grid = document.getElementById('appsLauncherGrid');
+      const query = document.getElementById('appSearchInput').value.toLowerCase().trim();
+      const countLabel = document.getElementById('app-count-label');
+
+      const filtered = appsData.filter(app => {
+        const matchesCat = currentCategory === 'All' || app.cat === currentCategory;
+        const matchesSearch = app.name.toLowerCase().includes(query) || app.cat.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      countLabel.textContent = `${filtered.length} REAL APPS AVAILABLE`;
+
+      grid.innerHTML = filtered.map(app => {
+        const logoSrc = app.iconUrl ? app.iconUrl : `https://www.google.com/s2/favicons?domain=${app.domain}&sz=128`;
+        return `
+          <div class="launcher-card">
+            <div class="real-icon-wrap">
+              <img src="${logoSrc}" alt="${app.name} logo" loading="lazy" onerror="this.src='https://icon.horse/icon/${app.domain}'">
+            </div>
+            <span class="launcher-name">${app.name}</span>
+            <a class="open-app-btn" href="${app.url}" target="_blank" rel="noopener">Open ↗</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterApps() {
+      renderApps();
+    }
+
+    function setCategory(cat, btnElement) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+      renderApps();
+    }
+
+    function openModal(id) {
+      const dialog = document.getElementById(id);
+      if (dialog && typeof dialog.showModal === 'function') {
+        if (id === 'apps-modal') {
+          renderApps();
+        }
+        dialog.showModal();
+      }
+    }
+
+    function closeModal(id) {
+      const dialog = document.getElementById(id);
+      if (dialog) {
+        dialog.close();
+      }
+    }
+
+    // Close modal when clicking outside dialog
+    document.querySelectorAll('dialog').forEach((dialog) => {
+      dialog.addEventListener('click', (event) => {
+        const rect = dialog.getBoundingClientRect();
+        const isInDialog = (
+          rect.top <= event.clientY && event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX && event.clientX <= rect.left + rect.width
+        );
+        if (!isInDialog) {
+          dialog.close();
+        }
+      });
+    });
+
+    // Initial render
+    renderApps();
+  </script>
+</body>
+</html>
